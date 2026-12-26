@@ -1,3 +1,5 @@
+## [11.0.0](https://github.com/nfroidure/memory-kv-store/compare/v10.1.0...v11.0.0) (2026-12-26)
+
 ## [10.1.0](https://github.com/nfroidure/memory-kv-store/compare/v10.0.2...v10.1.0) (2026-08-09)
 
 ### Features

@@ -30,7 +30,7 @@
     ]
   },
   "name": "memory-kv-store",
-  "version": "10.1.0",
+  "version": "11.0.0",
   "description": "A simple in-memory key/value store.",
   "type": "module",
   "exports": {
