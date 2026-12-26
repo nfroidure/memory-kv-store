@@ -3,9 +3,10 @@ import {
   type LogService,
   type DelayService,
   type TimeService,
-  noop,
-  DelayResult,
+  type DelayResult,
 } from 'common-services';
+import { noop } from 'common-services/libs/utils.js';
+import { printStackTrace } from 'yerror';
 
 const DEFAULT_KV_TTL = 5 * 60 * 1000;
 
@@ -279,9 +280,15 @@ class KV<T> {
 
   _kvServiceRenew() {
     if (this._currentDelay) {
-      this._delay.clear(this._currentDelay).catch((err) => {
-        this._log('debug', '💾 - No delay to cancel.', err);
-      });
+      const result = this._delay.clear(this._currentDelay);
+
+      if (!result.ok) {
+        this._log(
+          'debug',
+          '💾 - No delay to cancel.',
+          printStackTrace(result.error),
+        );
+      }
     }
 
     this._currentDelay = this._delay.create(this._ttl);
@@ -293,7 +300,7 @@ class KV<T> {
         }
       })
       .catch((err) => {
-        this._log('debug', '💾 - Delay renewed.', err);
+        this._log('debug', '💾 - Delay renewed.', printStackTrace(err));
       });
   }
 }
