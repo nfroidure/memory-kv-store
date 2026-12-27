@@ -1,3 +1,9 @@
+## [11.1.2](https://github.com/nfroidure/memory-kv-store/compare/v11.1.1...v11.1.2) (2026-12-27)
+
+### Bug Fixes
+
+* no delay when infinite ([ee17d8f](https://github.com/nfroidure/memory-kv-store/commit/ee17d8f94e7f996aa2e7bd0c58ef380d70ab336b))
+
 ## [11.1.1](https://github.com/nfroidure/memory-kv-store/compare/v11.1.0...v11.1.1) (2026-12-27)
 
 ### Bug Fixes
