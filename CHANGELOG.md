@@ -1,3 +1,9 @@
+## [11.1.0](https://github.com/nfroidure/memory-kv-store/compare/v11.0.0...v11.1.0) (2026-12-27)
+
+### Features
+
+* better exports ([32088e3](https://github.com/nfroidure/memory-kv-store/commit/32088e3873e8f7cebd37bb7fbe0749f927c28c08))
+
 ## [11.0.0](https://github.com/nfroidure/memory-kv-store/compare/v10.1.0...v11.0.0) (2026-12-26)
 
 ## [10.1.0](https://github.com/nfroidure/memory-kv-store/compare/v10.0.2...v10.1.0) (2026-08-09)
