@@ -94,7 +94,7 @@ class KV<T> {
     this._time = time;
     this._store = store;
     this._currentDelay = null;
-    this._kvServiceClear();
+    this._kvServiceRenew();
   }
 
   /**
@@ -273,7 +273,7 @@ class KV<T> {
   }
 
   _kvServiceClear() {
-    this._store = new Map();
+    this._store.clear();
     this._currentDelay = null;
     this._kvServiceRenew();
   }

@@ -193,6 +193,39 @@ describe('Simple Key Value service', () => {
     expect(resolve).toBeDefined();
   });
 
+  test('should use the injected store', async () => {
+    const { resolve, promise } = Promise.withResolvers<DelayResult>();
+
+    delay.create.mockReturnValueOnce(promise);
+    delay.create.mockReturnValueOnce(new Promise<DelayResult>(() => undefined));
+
+    const store = new Map([['lol', { data: 'lol', expiresAt: Infinity }]]);
+
+    $.register(constant('KV_STORE', store));
+
+    const { kv } = (await $.run(['kv'])) as {
+      kv: KVStoreService<string>;
+    };
+
+    time.mockReturnValue(Date.parse('2020-01-01T00:00:00Z'));
+
+    expect(await kv.get('lol')).toEqual('lol');
+
+    await kv.set('kikoo', 'plop');
+
+    expect(store.get('kikoo')?.data).toEqual('plop');
+
+    resolve('timeout');
+
+    await promise;
+
+    expect(store.size).toEqual(0);
+
+    await kv.set('lol', 'lol2');
+
+    expect(store.get('lol')?.data).toEqual('lol2');
+  });
+
   describe('when timeout occurs', () => {
     test('should reset the store after the delay timeout', async () => {
       const { resolve: resolve1, promise: promise1 } =
