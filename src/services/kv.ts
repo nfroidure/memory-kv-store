@@ -291,17 +291,19 @@ class KV<T> {
       }
     }
 
-    this._currentDelay = this._delay.create(this._ttl);
+    if (this._ttl !== Infinity) {
+      this._currentDelay = this._delay.create(this._ttl);
 
-    this._currentDelay
-      .then((result) => {
-        if (result === 'timeout') {
-          this._kvServiceClear();
-        }
-      })
-      .catch((err) => {
-        this._log('debug', '💾 - Delay renewed.', printStackTrace(err));
-      });
+      this._currentDelay
+        .then((result) => {
+          if (result === 'timeout') {
+            this._kvServiceClear();
+          }
+        })
+        .catch((err) => {
+          this._log('debug', '💾 - Delay renewed.', printStackTrace(err));
+        });
+    }
   }
 }
 
