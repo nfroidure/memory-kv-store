@@ -1,3 +1,9 @@
+## [11.1.1](https://github.com/nfroidure/memory-kv-store/compare/v11.1.0...v11.1.1) (2026-12-27)
+
+### Bug Fixes
+
+* fix map cleanup ([f080fa1](https://github.com/nfroidure/memory-kv-store/commit/f080fa1e7a8e6dc56ff5204860936c3bd1f553d0)), closes [#17](https://github.com/nfroidure/memory-kv-store/issues/17)
+
 ## [11.1.0](https://github.com/nfroidure/memory-kv-store/compare/v11.0.0...v11.1.0) (2026-12-27)
 
 ### Features
